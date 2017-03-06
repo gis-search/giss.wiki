@@ -17,8 +17,8 @@
 
 ```
 S -> (Address|AddressSpecial)
-Address -> (Region [District] [Geoobject] [City] [District] [Geoobject] [Street] [House] |
-            City [District] [Geoobject] [Street] [House] |
+Address -> (Region [District] [Geoobject] [City] [District] [Geoobject] [Street [House]] |
+            City [District] [Geoobject] [Street [House]] |
             Street [House])
 AddressSpecial -> (House (в|на|по) Street [в] [City] |
                    Street в City |
