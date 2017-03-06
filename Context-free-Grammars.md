@@ -38,12 +38,12 @@ DistrictType -> (район|микрорайон...)
 Street -> (StreetName [StreetType] [StreetSuffix]|[StreetType] StreetName)
 StreetSuffix -> (П.С.|В.О.|Петроградка|Васька...)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
-House -> (HouseNumber [Corp [Building]] [Litera]|HouseNumberSpecial)
+House -> (HouseNumber [Litera] [Corp [Building]]|HouseNumberSpecial)
 HouseNumber -> [д|дом] [№] /^[1-9][0-9]*-?([1-9][0-9]*)?$/
-HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([к|K][1-9][0-9]*|[а-яА-Я]+)$/
+HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([а-яА-Я]+)?([к|K][1-9][0-9]*)?[с|С][1-9][0-9]*$/
 Building -> (строение|стр|ст|с) Number
 Corp -> (корп|корпус|к) Number
-Litera -> (литера|литер|л) /^[а-яА-Я]+$/ 
+Litera -> (литера|литер|лит|л) /^[а-яА-Я]+$/ 
 Geoobject -> GeoobjectType GeoobjectName
 GeoobjectType -> (станция|урочище|вокзал|пристань...)
 Number -> /^[1-9][0-9]*+$/
