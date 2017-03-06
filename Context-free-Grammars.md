@@ -35,7 +35,8 @@ District -> (DistrictName DistrictType |
              DistrictType DistrictName |
              [исторический район] DistrictName)
 DistrictType -> (район|микрорайон...)
-Street -> (StreetName [StreetType]|[StreetType] StreetName)
+Street -> (StreetName [StreetType] [StreetSuffix]|[StreetType] StreetName)
+StreetSuffix -> (П.С.|В.О.|Петроградка|Васька...)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
 House -> (HouseNumber [Building] [Corp] [Litera]|HouseNumberSpecial)
 HouseNumber -> [д|дом] [№] /^[1-9][0-9]*-?([1-9][0-9]*)?$/
