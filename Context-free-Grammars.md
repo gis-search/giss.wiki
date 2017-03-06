@@ -31,7 +31,9 @@ Region -> (RegionName RegionType|RegionType RegionName)
 RegionType -> (область|край|республика|автономный округ|АО...)
 City -> [CityType] CityName
 CityType -> (город|деревня|село|посёлок...)
-District -> (DistrictName DistrictType|DistrictType DistrictName)
+District -> (DistrictName DistrictType |
+             DistrictType DistrictName |
+             [исторический район] DistrictName)
 DistrictType -> (район|микрорайон...)
 Street -> (StreetName [StreetType]|[StreetType] StreetName)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
@@ -41,7 +43,7 @@ HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([к|K][1-9][0-9]
 Building -> (строение|стр|ст|с) Number
 Corp -> (корп|корпус|к) Number
 Litera -> (литера|литер|л) /^[а-яА-Я]+$/ 
-Geoobject -> (станция|урочище|вокзал...)
+Geoobject -> (станция|урочище|вокзал|пристань...) GeoobjectName
 Number -> /^[1-9][0-9]*+$/
 ```
 
