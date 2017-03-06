@@ -33,14 +33,14 @@ City -> [CityType] CityName
 CityType -> (город|деревня|село|посёлок...)
 District -> (DistrictName DistrictType|DistrictType DistrictName)
 DistrictType -> (район|микрорайон...)
-Street -> (StreetName StreetType|StreetType StreetName)
+Street -> (StreetName [StreetType]|[StreetType] StreetName)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
 House -> (HouseNumber [Building] [Corp] [Litera]|HouseNumberSpecial)
 HouseNumber -> [д|дом] [№] /^[1-9][0-9]*-?([1-9][0-9]*)?$/
-HouseNumberSpecial -> /^[1-9][0-9]*/?([1-9][0-9]*)?([к|K][1-9][0-9]*|[а-яА-Я]+)$/
+HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([к|K][1-9][0-9]*|[а-яА-Я]+)$/
 Building -> (строение|стр|ст|с) Number
 Corp -> (корп|корпус|к) Number
-Litera -> (литера|л) /^[а-яА-Я]+$/ 
+Litera -> (литера|литер|л) /^[а-яА-Я]+$/ 
 Geoobject -> (станция|урочище|вокзал...)
 Number -> /^[1-9][0-9]*+$/
 ```
