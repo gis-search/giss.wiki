@@ -44,8 +44,9 @@ HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([а-яА-Я]+)?(
 Building -> (строение|стр|ст|с) Number
 Corp -> (корп|корпус|к) Number
 Litera -> (литера|литер|лит|л) /^[а-яА-Я]+$/ 
-Geoobject -> GeoobjectType GeoobjectName
-GeoobjectType -> (станция|урочище|вокзал|пристань...)
+Geoobject -> (GeoobjectType GeoobjectName [House] |
+              GeoobjectName GeoobjectType [House])
+GeoobjectType -> (парк|сад|станция|урочище|вокзал|пристань...)
 Number -> /^[1-9][0-9]*+$/
 ```
 
