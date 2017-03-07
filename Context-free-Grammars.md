@@ -34,7 +34,7 @@ CityType -> (город|деревня|село|посёлок...)
 District -> (DistrictName DistrictType |
              DistrictType DistrictName |
              [исторический район] DistrictName)
-DistrictType -> (район|микрорайон...)
+DistrictType -> (федеральный округ|район|микрорайон...)
 Street -> (StreetName [StreetType] [StreetSuffix]|[StreetType] StreetName)
 StreetSuffix -> (П.С.|В.О.|Петроградка|Васька...)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
