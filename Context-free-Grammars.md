@@ -27,7 +27,8 @@ Address -> (Region [District] [Geoobject] [City] [District] [Geoobject] [Street 
 AddressSpecial -> (House [в|на|по] Street [в] [City] |
                    Street [в] City |
                    Geoobject)
-Region -> (RegionName RegionType|RegionType RegionName)
+Region -> (RegionName RegionType |
+          [RegionType] RegionName)
 RegionType -> (область|край|республика|автономный округ|АО...)
 City -> [CityType] CityName
 CityType -> (город|деревня|село|посёлок...)
@@ -35,7 +36,8 @@ District -> (DistrictName DistrictType |
              DistrictType DistrictName |
              [исторический район] DistrictName)
 DistrictType -> (федеральный округ|район|микрорайон...)
-Street -> (StreetName [StreetType] [StreetSuffix]|[StreetType] StreetName)
+Street -> (StreetName [StreetType] [StreetSuffix] |
+          [StreetType] StreetName)
 StreetSuffix -> (П.С.|В.О.|Петроградка|Васька...)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
 House -> (HouseNumber [Litera] [Corp [Building]]|HouseNumberSpecial)
