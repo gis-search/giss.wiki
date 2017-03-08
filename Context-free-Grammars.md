@@ -19,13 +19,18 @@
 
 **/[0-9]+/** - regexp, распознаёт числа любой длины
 
+Всё, заканчивающееся на Name/Type/Suffix/Special, является **терминальными типами**, остальные сущности - **нетерминалы**.
+
 ```
 S -> (Address|AddressSpecial)
 Address -> (Region [District] [Geoobject] [City] [District] [Geoobject] [Street [House]] |
             City [District] [Geoobject] [Street [House]] |
             Street [House])
 AddressSpecial -> (House [в|на|по] Street [в] [City] |
-                   Street [в] City |
+                   Street House [District] City |
+                   Street [в] [District] City |
+                   HistoricalDistrict [City] |
+                   [City] HistoricalDistrict |
                    Geoobject)
 Region -> (RegionName RegionType |
           [RegionType] RegionName)
@@ -33,19 +38,20 @@ RegionType -> (область|край|республика|автономный
 City -> [CityType] CityName
 CityType -> (город|деревня|село|посёлок...)
 District -> (DistrictName DistrictType |
-             DistrictType DistrictName |
-             [исторический район] DistrictName)
+             DistrictType DistrictName)
+HistoricalDistrict -> [исторический район] HistoricalDistrictName
 DistrictType -> (федеральный округ|район|микрорайон...)
 Street -> ([StreetSuffix] StreetName [StreetType] [StreetSuffix] |
           [StreetSuffix] [StreetType] StreetName [StreetSuffix])
-StreetSuffix -> (П.С.|В.О. |
+StreetSuffix -> (ПС|ВО|П.С.|В.О. |
                  Петроградская сторона |
                  Петроградка|Васька... |
                  П|B) [StreetSuffixAddition]
 StreetSuffixAddition -> (С|О)
 StreetType -> (улица|проспект|шоссе|аллея|дорога|бульвар|площадь|набережная...)
 House -> (HouseNumber [Litera] [Corp [Building]]|HouseNumberSpecial)
-HouseNumber -> [д|дом] [№] /^[1-9][0-9]*-?([1-9][0-9]*)?$/
+HouseNumber -> ([д|дом] [№] Number |
+                NumberSpecial (д|дом))
 HouseNumberSpecial -> /^[1-9][0-9]*((/|дробь)[1-9][0-9]*)?([а-яА-Я]+)?([к|K][1-9][0-9]*)?[с|С][1-9][0-9]*$/
 Building -> (строение|стр|ст|с) Number
 Corp -> (корп|корпус|к) Number
@@ -53,7 +59,8 @@ Litera -> (литера|литер|лит|л) /^[а-яА-Я]+$/
 Geoobject -> (GeoobjectType GeoobjectName [House] |
               GeoobjectName GeoobjectType [House])
 GeoobjectType -> (парк|сад|станция|урочище|вокзал|пристань...)
-Number -> /^[1-9][0-9]*+$/
+Number -> /^[1-9][0-9]*(-([1-9][0-9]*)?$/
+NumberSpecial -> /^[1-9][0-9]*(-й)$/
 ```
 
 Для типов каждой составляющей адреса следует предусмотреть изменяющиеся окончания (улица - (на|по) улице, проспект - на проспекте - по проспекту и т. д.)
