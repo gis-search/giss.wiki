@@ -32,17 +32,17 @@ AddressSpecial -> (House [в|на|по] Street [в] [City] |
                    HistoricalDistrict [City] |
                    [City] HistoricalDistrict |
                    Geoobject)
-Region -> (RegionName RegionType |
-          [RegionType] RegionName)
+Region -> (RegionName [RegionName] RegionType |
+          [RegionType] RegionName [RegionName])
 RegionType -> (область|край|республика|автономный округ|АО...)
-City -> [CityType] CityName
-CityType -> (город|деревня|село|посёлок...)
+City -> [CityType [CityType]] CityName [CityName]
+CityType -> (город|деревня|село|городское поселение|посёлок...)
 District -> (DistrictName DistrictType |
              DistrictType DistrictName)
 HistoricalDistrict -> [исторический район] HistoricalDistrictName
 DistrictType -> (федеральный округ|район|микрорайон...)
-Street -> ([StreetSuffix] StreetName [StreetType] [StreetSuffix] |
-          [StreetSuffix] [StreetType] StreetName [StreetSuffix])
+Street -> ([StreetSuffix] StreetName [StreetName] [StreetType] [StreetSuffix] |
+          [StreetSuffix] [StreetType] StreetName [StreetName] [StreetSuffix])
 StreetSuffix -> (ПС|ВО|П.С.|В.О. |
                  Петроградская сторона |
                  Петроградка|Васька... |
